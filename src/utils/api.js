@@ -1,21 +1,21 @@
-const BASE = 'http://localhost:8080';
+const BASE = "https://memegenerator-6prk.onrender.com";
 
 // Deterministic color from any tone string — works for both old fixed tones and new AI-chosen tones
 const PALETTE = [
-  '#f5576c', // pink
-  '#4facfe', // blue
-  '#43e97b', // green
-  '#a18cd1', // purple
-  '#fda085', // orange
-  '#f093fb', // magenta
-  '#f7c948', // yellow
-  '#00eaff', // cyan
-  '#ff6b6b', // coral
-  '#4ecdc4', // teal
+  "#f5576c", // pink
+  "#4facfe", // blue
+  "#43e97b", // green
+  "#a18cd1", // purple
+  "#fda085", // orange
+  "#f093fb", // magenta
+  "#f7c948", // yellow
+  "#00eaff", // cyan
+  "#ff6b6b", // coral
+  "#4ecdc4", // teal
 ];
 
 function hashColor(str) {
-  if (!str) return '#888';
+  if (!str) return "#888";
   let hash = 0;
   for (let i = 0; i < str.length; i++) {
     hash = str.charCodeAt(i) + ((hash << 5) - hash);
@@ -32,7 +32,9 @@ async function request(path, options = {}) {
     try {
       const body = await res.json();
       if (body.message) message = body.message;
-    } catch { /* ignore parse errors */ }
+    } catch {
+      /* ignore parse errors */
+    }
     const err = new Error(message);
     err.status = res.status;
     throw err;
@@ -47,19 +49,22 @@ async function request(path, options = {}) {
  */
 export async function generateSuggestions(file, tone) {
   const form = new FormData();
-  form.append('image', file);
+  form.append("image", file);
   if (tone && tone.trim()) {
-    form.append('tone', tone.trim());
+    form.append("tone", tone.trim());
   }
 
   try {
-    const suggestions = await request('/api/memes/suggest', { method: 'POST', body: form });
+    const suggestions = await request("/api/memes/suggest", {
+      method: "POST",
+      body: form,
+    });
     return suggestions.map(enrichSuggestion);
   } catch (err) {
     // 503 means AI backend is down — propagate a clean message, not a raw HTTP error
     if (err.status === 503) {
       const clean = new Error(
-        'AI meme suggestions are not available right now. Please try again in a moment.'
+        "AI meme suggestions are not available right now. Please try again in a moment.",
       );
       clean.status = 503;
       throw clean;
@@ -72,23 +77,28 @@ export async function generateSuggestions(file, tone) {
  * POST /api/memes
  * Saves the fully rendered meme (canvas export as data URL) to the backend.
  */
-export async function saveMemeToBackend({ imageDataUrl, topText, bottomText, tone }) {
-  return request('/api/memes', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+export async function saveMemeToBackend({
+  imageDataUrl,
+  topText,
+  bottomText,
+  tone,
+}) {
+  return request("/api/memes", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       imageDataUrl,
       topText,
       bottomText,
-      template: 'classic',
-      tone: tone || 'custom',
+      template: "classic",
+      tone: tone || "custom",
     }),
   });
 }
 
 /** GET /api/memes — gallery feed, normalized for frontend use. */
 export async function fetchGallery() {
-  const memes = await request('/api/memes');
+  const memes = await request("/api/memes");
   return memes.map(normalizeMeme);
 }
 
@@ -101,8 +111,8 @@ export async function fetchMeme(id) {
 /** POST /api/memes/:id/react */
 export async function reactToMeme(id, emoji) {
   return request(`/api/memes/${id}/react`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ emoji }),
   });
 }
@@ -111,7 +121,7 @@ export async function reactToMeme(id, emoji) {
 function enrichSuggestion(s) {
   return {
     ...s,
-    toneKey: s.tone,            // raw backend value, sent back when saving
+    toneKey: s.tone, // raw backend value, sent back when saving
     toneColor: hashColor(s.tone),
     // s.tone is kept exactly as returned — could be "student-life", "Hinglish", "savage", etc.
   };
@@ -125,6 +135,6 @@ export function normalizeMeme(m) {
     toneColor: hashColor(m.tone),
     // tone: kept as-is from backend — dynamic, AI-chosen
     createdAt: m.createdAt ? new Date(m.createdAt).getTime() : Date.now(),
-    reactions: m.reactions || { '😂': 0, '🔥': 0, '💀': 0, '🤯': 0, '❤️': 0 },
+    reactions: m.reactions || { "😂": 0, "🔥": 0, "💀": 0, "🤯": 0, "❤️": 0 },
   };
 }

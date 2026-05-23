@@ -1,24 +1,57 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import { useDropzone } from 'react-dropzone';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ImagePlus, Upload, X, Camera } from 'lucide-react';
+import { ImagePlus, Upload, X, Camera, Clipboard } from 'lucide-react';
 import CameraModal from '../CameraModal/CameraModal';
 import styles from './UploadCard.module.css';
 import clsx from 'clsx';
 
 export default function UploadCard({ onImageUpload, uploadedImage, onClear }) {
   const [cameraOpen, setCameraOpen] = useState(false);
+  const [pasting, setPasting] = useState(false);
 
-  const onDrop = useCallback(
-    (accepted) => {
-      const file = accepted[0];
+  const handleImageFile = useCallback(
+    (file) => {
       if (!file) return;
       const reader = new FileReader();
       reader.onload = (e) => onImageUpload(e.target.result, file);
       reader.readAsDataURL(file);
     },
-    [onImageUpload]
+    [onImageUpload],
   );
+
+  const onDrop = useCallback(
+    (accepted) => handleImageFile(accepted[0]),
+    [handleImageFile],
+  );
+
+  const handlePaste = useCallback(
+    (event) => {
+      const items = Array.from(event.clipboardData?.items || []);
+      const imageItem = items.find((item) => item.type.startsWith('image/'));
+      if (!imageItem) return;
+
+      event.preventDefault();
+      const blob = imageItem.getAsFile();
+      if (!blob) return;
+
+      const extension = blob.type.split('/')[1] || 'png';
+      const file = new File([blob], `pasted-image-${Date.now()}.${extension}`, {
+        type: blob.type,
+      });
+
+      setPasting(true);
+      handleImageFile(file);
+      window.setTimeout(() => setPasting(false), 500);
+    },
+    [handleImageFile],
+  );
+
+  useEffect(() => {
+    if (uploadedImage || cameraOpen) return undefined;
+    window.addEventListener('paste', handlePaste);
+    return () => window.removeEventListener('paste', handlePaste);
+  }, [uploadedImage, cameraOpen, handlePaste]);
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     accept: { 'image/*': [] },
@@ -60,7 +93,13 @@ export default function UploadCard({ onImageUpload, uploadedImage, onClear }) {
         {/* Drag-drop / browse zone */}
         <motion.div
           {...getRootProps()}
-          className={clsx(styles.dropzone, isDragActive && styles.dragging)}
+          className={clsx(
+            styles.dropzone,
+            isDragActive && styles.dragging,
+            pasting && styles.pasting,
+          )}
+          onPaste={handlePaste}
+          tabIndex={0}
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
@@ -90,6 +129,11 @@ export default function UploadCard({ onImageUpload, uploadedImage, onClear }) {
                 <p className={styles.sub}>or click to browse your files</p>
               </>
             )}
+          </div>
+
+          <div className={styles.pasteHint}>
+            <Clipboard size={14} />
+            <span>Paste with Ctrl+V / Cmd+V</span>
           </div>
 
           <div className={styles.formats}>

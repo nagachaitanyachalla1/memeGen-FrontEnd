@@ -1,10 +1,10 @@
-import { useState, useMemo, useEffect, useCallback } from 'react';
-import { Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Search, TrendingUp, Clock, RefreshCw, Wand2 } from 'lucide-react';
-import GalleryCard from '../components/GalleryCard/GalleryCard';
-import { fetchGallery } from '../utils/api';
-import styles from './GalleryPage.module.css';
+import { useState, useMemo, useEffect, useCallback } from "react";
+import { Link } from "react-router-dom";
+import { motion, AnimatePresence } from "framer-motion";
+import { Search, TrendingUp, Clock, RefreshCw, Wand2 } from "lucide-react";
+import GalleryCard from "../components/GalleryCard/GalleryCard";
+import { fetchGallery } from "../utils/api";
+import styles from "./GalleryPage.module.css";
 
 const container = {
   hidden: {},
@@ -24,8 +24,8 @@ export default function GalleryPage() {
   const [memes, setMemes] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [tab, setTab] = useState('latest');   // trending | latest
-  const [search, setSearch] = useState('');
+  const [tab, setTab] = useState("latest"); // trending | latest
+  const [search, setSearch] = useState("");
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -35,14 +35,16 @@ export default function GalleryPage() {
       const data = await fetchGallery();
       setMemes(data);
     } catch (err) {
-      console.error('Gallery fetch error:', err);
-      setError('Could not load memes. Is the backend running on :8080?');
+      console.error("Gallery fetch error:", err);
+      setError("Could not load memes. Will be soon right back!");
     } finally {
       setLoading(false);
     }
   }, []);
 
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => {
+    load();
+  }, [load]);
 
   const filtered = useMemo(() => {
     let result = memes;
@@ -53,12 +55,14 @@ export default function GalleryPage() {
         (m) =>
           m.topText?.toLowerCase().includes(q) ||
           m.bottomText?.toLowerCase().includes(q) ||
-          m.tone?.toLowerCase().includes(q)
+          m.tone?.toLowerCase().includes(q),
       );
     }
 
-    if (tab === 'trending') {
-      result = [...result].sort((a, b) => totalReactions(b) - totalReactions(a));
+    if (tab === "trending") {
+      result = [...result].sort(
+        (a, b) => totalReactions(b) - totalReactions(a),
+      );
     } else {
       result = [...result].sort((a, b) => b.createdAt - a.createdAt);
     }
@@ -77,12 +81,18 @@ export default function GalleryPage() {
                 <motion.span
                   className={styles.liveDot}
                   animate={{ scale: [1, 1.5, 1], opacity: [1, 0.4, 1] }}
-                  transition={{ repeat: Infinity, duration: 2, ease: 'easeInOut' }}
+                  transition={{
+                    repeat: Infinity,
+                    duration: 2,
+                    ease: "easeInOut",
+                  }}
                 />
                 Live
               </div>
               <h1 className={styles.title}>Meme Wall</h1>
-              <p className={styles.subtitle}>Fresh memes from the Magic Meme crowd.</p>
+              <p className={styles.subtitle}>
+                Fresh memes from the Magic Meme crowd.
+              </p>
             </div>
             <div className={styles.titleActions}>
               <button
@@ -91,7 +101,10 @@ export default function GalleryPage() {
                 disabled={loading}
                 title="Refresh"
               >
-                <RefreshCw size={15} className={loading ? styles.spinning : ''} />
+                <RefreshCw
+                  size={15}
+                  className={loading ? styles.spinning : ""}
+                />
               </button>
               <Link to="/#create" className={styles.createBtn}>
                 ✏️ Create Meme
@@ -102,15 +115,15 @@ export default function GalleryPage() {
           <div className={styles.controls}>
             <div className={styles.tabs}>
               <button
-                className={`${styles.tab} ${tab === 'latest' ? styles.activeTab : ''}`}
-                onClick={() => setTab('latest')}
+                className={`${styles.tab} ${tab === "latest" ? styles.activeTab : ""}`}
+                onClick={() => setTab("latest")}
               >
                 <Clock size={14} />
                 Latest
               </button>
               <button
-                className={`${styles.tab} ${tab === 'trending' ? styles.activeTab : ''}`}
-                onClick={() => setTab('trending')}
+                className={`${styles.tab} ${tab === "trending" ? styles.activeTab : ""}`}
+                onClick={() => setTab("trending")}
               >
                 <TrendingUp size={14} />
                 Trending
@@ -153,7 +166,9 @@ export default function GalleryPage() {
             <span className={styles.errorEmoji}>⚠️</span>
             <h3>Backend unreachable</h3>
             <p>{error}</p>
-            <button className={styles.retryBtn} onClick={load}>Try again</button>
+            <button className={styles.retryBtn} onClick={load}>
+              Try again
+            </button>
           </div>
         )}
 
@@ -162,7 +177,7 @@ export default function GalleryPage() {
           <>
             <div className={styles.countRow}>
               <span className={styles.count}>
-                {filtered.length} meme{filtered.length !== 1 ? 's' : ''}
+                {filtered.length} meme{filtered.length !== 1 ? "s" : ""}
               </span>
             </div>
 
@@ -181,14 +196,20 @@ export default function GalleryPage() {
                         <motion.div
                           className={styles.emptyIconRing}
                           animate={{ scale: [1, 1.06, 1] }}
-                          transition={{ repeat: Infinity, duration: 3, ease: 'easeInOut' }}
+                          transition={{
+                            repeat: Infinity,
+                            duration: 3,
+                            ease: "easeInOut",
+                          }}
                         >
                           <Wand2 size={28} />
                         </motion.div>
-                        <h2 className={styles.emptyTitle}>The wall is empty!</h2>
+                        <h2 className={styles.emptyTitle}>
+                          The wall is empty!
+                        </h2>
                         <p className={styles.emptySub}>
-                          No one has posted a meme yet. Be the first — upload a photo,
-                          let AI cook, and share it with the crowd.
+                          No one has posted a meme yet. Be the first — upload a
+                          photo, let AI cook, and share it with the crowd.
                         </p>
                         <Link to="/#create" className={styles.emptyCtaBtn}>
                           ✨ Create the first meme
@@ -213,8 +234,10 @@ export default function GalleryPage() {
                               <div className={styles.ghostLine} />
                               <div className={styles.ghostLineShort} />
                               <div className={styles.ghostReactions}>
-                                {['😂', '🔥', '💀'].map(e => (
-                                  <span key={e} className={styles.ghostEmoji}>{e}</span>
+                                {["😂", "🔥", "💀"].map((e) => (
+                                  <span key={e} className={styles.ghostEmoji}>
+                                    {e}
+                                  </span>
                                 ))}
                               </div>
                             </div>
@@ -234,7 +257,7 @@ export default function GalleryPage() {
                       </p>
                       <button
                         className={styles.clearSearchBtn}
-                        onClick={() => setSearch('')}
+                        onClick={() => setSearch("")}
                       >
                         Clear search
                       </button>

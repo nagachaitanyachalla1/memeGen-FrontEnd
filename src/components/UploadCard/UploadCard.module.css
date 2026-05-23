@@ -20,11 +20,22 @@
   box-shadow: var(--shadow-brand);
 }
 
+.dropzone:focus-visible {
+  outline: 3px solid rgba(245, 87, 108, 0.22);
+  outline-offset: 4px;
+}
+
 .dragging {
   border-color: var(--color-pink);
   background: linear-gradient(135deg, rgba(240, 147, 251, 0.06), rgba(245, 87, 108, 0.06));
   box-shadow: var(--shadow-brand);
   transform: scale(1.01);
+}
+
+.pasting {
+  border-color: var(--color-pink);
+  background: #fff5f7;
+  box-shadow: var(--shadow-brand);
 }
 
 .iconWrap {
@@ -57,6 +68,24 @@
 .sub {
   font-size: 0.875rem;
   color: var(--color-text-2);
+}
+
+.pasteHint {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-2);
+  color: var(--color-text-2);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+@media (hover: none), (pointer: coarse), (max-width: 1024px) {
+  .pasteHint {
+    display: none;
+  }
 }
 
 .formats {
