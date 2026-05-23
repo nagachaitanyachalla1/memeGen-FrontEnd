@@ -1,0 +1,63 @@
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.emojis {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.reactionBtn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 12px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-2);
+  border: 1.5px solid var(--color-border);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-text-2);
+  transition: all var(--transition-fast);
+  cursor: pointer;
+}
+
+.reactionBtn:hover {
+  background: var(--color-surface-3);
+  border-color: var(--color-border-2);
+}
+
+.reactionBtn.reacted {
+  background: linear-gradient(135deg, rgba(240, 147, 251, 0.12), rgba(245, 87, 108, 0.12));
+  border-color: rgba(245, 87, 108, 0.3);
+  color: var(--color-pink);
+}
+
+.sm {
+  padding: 5px 9px;
+  font-size: 0.76rem;
+}
+
+.emoji {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.sm .emoji { font-size: 0.88rem; }
+
+.count {
+  font-size: 0.76rem;
+  font-weight: 800;
+  min-width: 12px;
+}
+
+.totalReactions {
+  font-size: 0.75rem;
+  color: var(--color-text-3);
+  font-weight: 600;
+  white-space: nowrap;
+}

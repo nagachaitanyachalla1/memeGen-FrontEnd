@@ -1,0 +1,203 @@
+.dropzone {
+  border: 2.5px dashed var(--color-border-2);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  padding: 48px 32px;
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  max-width: 480px;
+  width: 100%;
+}
+
+.dropzone:hover {
+  border-color: var(--color-pink);
+  background: #fff5f7;
+  box-shadow: var(--shadow-brand);
+}
+
+.dragging {
+  border-color: var(--color-pink);
+  background: linear-gradient(135deg, rgba(240, 147, 251, 0.06), rgba(245, 87, 108, 0.06));
+  box-shadow: var(--shadow-brand);
+  transform: scale(1.01);
+}
+
+.iconWrap {
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-lg);
+  background: var(--gradient-hero-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--color-border);
+}
+
+.uploadIcon {
+  color: var(--color-pink);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.heading {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.sub {
+  font-size: 0.875rem;
+  color: var(--color-text-2);
+}
+
+.formats {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.formats span {
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-2);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--color-text-3);
+  letter-spacing: 0.05em;
+}
+
+/* Upload root — wraps dropzone + divider + camera btn */
+.uploadRoot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  width: 100%;
+  max-width: 480px;
+}
+
+/* Divider */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 18px 0 14px;
+}
+
+.dividerLine {
+  flex: 1;
+  height: 1px;
+  background: var(--color-border);
+}
+
+.dividerText {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--color-text-3);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Camera button */
+.cameraBtn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 20px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border-2);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--color-text-2);
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.cameraBtn:hover {
+  background: var(--color-surface-2);
+  border-color: var(--color-pink);
+  color: var(--color-pink);
+  box-shadow: 0 0 0 3px rgba(245, 87, 108, 0.08);
+}
+
+.cameraBtnIcon {
+  flex-shrink: 0;
+  transition: color var(--transition-fast);
+}
+
+/* Preview state */
+.previewCard {
+  background: var(--color-surface);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  max-width: 480px;
+  width: 100%;
+  border: 1px solid var(--color-border);
+}
+
+.previewImageWrap {
+  position: relative;
+  width: 100%;
+  max-height: 320px;
+  overflow: hidden;
+}
+
+.previewImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  max-height: 320px;
+}
+
+.clearBtn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(8px);
+  transition: background var(--transition-fast);
+}
+
+.clearBtn:hover {
+  background: rgba(245, 87, 108, 0.9);
+}
+
+.previewInfo {
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.previewLabel {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.previewSub {
+  font-size: 0.82rem;
+  color: var(--color-text-2);
+}

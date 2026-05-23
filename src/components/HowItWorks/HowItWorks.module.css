@@ -1,0 +1,141 @@
+.section {
+  min-height: calc(100vh - var(--nav-height));
+  display: flex;
+  align-items: center;
+  padding: clamp(48px, 6vw, 72px) 20px;
+  background: var(--color-bg);
+}
+
+@media (min-width: 768px)  { .section { padding-left: 32px; padding-right: 32px; } }
+@media (min-width: 1024px) { .section { padding-left: 48px; padding-right: 48px; } }
+
+.inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  margin-bottom: clamp(40px, 6vw, 64px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 14px;
+  border-radius: var(--radius-full);
+  background: rgba(161, 140, 209, 0.1);
+  color: var(--color-purple);
+  font-size: 0.73rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid rgba(161, 140, 209, 0.2);
+}
+
+.title {
+  font-size: clamp(1.7rem, 3.8vw, 2.6rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: var(--color-text);
+  line-height: 1.15;
+}
+
+.sub {
+  font-size: clamp(0.9rem, 1.8vw, 1.02rem);
+  color: var(--color-text-2);
+  max-width: 500px;
+  line-height: 1.65;
+}
+
+/* Steps grid */
+.steps {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  position: relative;
+}
+
+@media (min-width: 640px) {
+  .steps { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+}
+
+/* Individual step card */
+.step {
+  position: relative;
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: clamp(24px, 4vw, 36px);
+  border: 1.5px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: box-shadow var(--transition-base), transform var(--transition-base);
+}
+
+.step:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-4px);
+}
+
+.stepTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.iconRing {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.stepNum {
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--color-surface-3);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.stepTitle {
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  font-weight: 800;
+  color: var(--color-text);
+  letter-spacing: -0.015em;
+}
+
+.stepDesc {
+  font-size: clamp(0.84rem, 1.6vw, 0.92rem);
+  color: var(--color-text-2);
+  line-height: 1.65;
+}
+
+/* Connector line between step cards — desktop only */
+.connector {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .connector {
+    display: block;
+    position: absolute;
+    top: 42px;
+    right: -12px;
+    width: 24px;
+    height: 2px;
+    background: linear-gradient(to right, var(--color-border-2), transparent);
+    z-index: 1;
+  }
+}
